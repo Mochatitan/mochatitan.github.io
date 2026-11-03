@@ -1,0 +1,86 @@
+#drawingboard-container {
+    width: 80%;
+    background-color: red;
+    padding: 2%;
+}
+
+#saves-container {
+    background-color: green;
+    width: 20%;
+}
+
+#layout-container {
+    background-color: blue;
+    display: flex;
+    min-height: 90vh;
+}
+
+#drawingboard-innercontainer {
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+#drawing-div {
+    background-color: blue;
+    height: 80%;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+}
+
+#canvas-div {
+    background-color: violet;
+    width: 80%;
+    height: 100%;
+
+}
+
+#color-div {
+    background-color: aquamarine;
+    margin: 2%;
+    height: 90%;
+    width: 20%;
+    border-radius: 10px;
+
+}
+
+#color-div h3 {
+    text-align: center;
+}
+
+#colors-div {
+    background-color: gray;
+    width: 100%;
+    /* height: 200px; */
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    /* grid-template-rows: 1fr 1fr 1fr 1fr; */
+    gap: 10px;
+    padding: 10%;
+
+    justify-items: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.color-option {
+    width: 100%;
+    aspect-ratio: 1/1;
+    background-color: chartreuse;
+}
+
+#brushes-div {
+    background-color: coral;
+    width: 100%;
+    height: 20%;
+}
+
+
+/* 
+                <div id="canvas-div"></div>
+                <div id="color-div"></div>
+                <div id="brushes-div"></div> */

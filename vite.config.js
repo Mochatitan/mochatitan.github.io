@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-    root: 'web115',
+    root: 'web110',
 
     build: {
         outDir: '../dist',

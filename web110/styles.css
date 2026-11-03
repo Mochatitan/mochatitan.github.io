@@ -73,13 +73,21 @@ input {
     background-color: #333;
     display: flex;
     justify-content: center;
-    gap: 0px;
+    gap: 120px;
     font-family: Georgia;
 }
 
 .top-ul li {
     float: left;
 }
+
+.image-explainer {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.image-explainer img {}
 
 .top-ul li a {
     display: block;
