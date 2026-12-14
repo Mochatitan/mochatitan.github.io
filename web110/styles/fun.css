@@ -5,7 +5,7 @@ main {
     text-align: center;
 }
 
-h1 {
+h2 {
     font-size: 100px;
 }
 
@@ -22,10 +22,24 @@ h1 {
 #games-container {
     width: 100%;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 30px;
     row-gap: 20px;
 
+}
+
+/* Implement responsive design to different screen widths using @media and flex/flexbox */
+
+/* computers get 2 games per row instead of 1*/
+@media (min-width: 1024px) {
+    #games-container {
+        width: 100%;
+        display: grid;
+        /*2 per row*/
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        row-gap: 20px;
+    }
 }
 
 .game {
@@ -36,6 +50,11 @@ h1 {
     border-color: black;
     border: 6px solid;
 }
+
+.game-link:hover {
+    transform: translateY(-5px);
+}
+
 
 .game h1 {
     font-size: 50px;
@@ -64,8 +83,4 @@ h1 {
 .game-link {
     text-decoration: none;
     color: inherit;
-}
-
-.game-link:hover {
-    transform: translateY(-5px);
 }

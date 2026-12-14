@@ -2,13 +2,16 @@ const canvas = document.getElementById("drawing-canvas");
 const ctx = canvas.getContext("2d");
 const colorOptions = document.querySelectorAll(".color-option");
 const brushSizeSlider = document.getElementById("brush-size-tool");
+const meimeidate = document.getElementById("meimeidate");
 
 const EXPECTED_HEIGHT = canvas.height;
 
 // Grid Settings
 const GRID_SIZE = 4;  // Change this for bigger/smaller pixels
+// Use a Math method
 const ROWS = Math.floor(canvas.height / 1);       // Number of rows
 const COLS = Math.floor(canvas.width / 1);       // Number of columns
+const launchedSeconds = Date.now();
 
 // Create a 2D grid filled with 0 (empty pixels)
 let grid = new Array(ROWS).fill(null).map(() => new Array(COLS).fill(0));
@@ -49,9 +52,23 @@ colorOptions.forEach(function (option) {
 
 
 brushSizeSlider.addEventListener('input', (e) => {
+    // Convert between a number and a text, also uses a range sliders
     brushSize = Number(event.target.value);
     console.log("brush size set to " + brushSize);
 });
+
+// Create and call a JavaScript function that keeps track of the current day and time
+function updateTime() {
+    const currentDate = new Date();
+    const currentDay = currentDate.toLocaleDateString();
+    const currentTime = currentDate.toLocaleTimeString();
+    meimeidate.textContent = currentDay + "\n" + currentTime;
+
+    //Include a countdown function - this counts how long youve been drawing for 
+    const timetracker = document.getElementById("drawingtime");
+    let elapsedTime = Math.floor((Date.now() - launchedSeconds) / 1000);
+    timetracker.textContent = "You have been drawing for: " + elapsedTime + " Seconds";
+}
 
 // Converts mouse position to grid coordinates
 function getGridCoords(mx, my) {
@@ -176,6 +193,7 @@ addEventListener("mouseup", function () {
 
 
 function update(elapsed) {
+    updateTime();
     //add updates here
 }
 
@@ -244,4 +262,7 @@ function initialize() {
     requestAnimationFrame(loop);
 }
 
-initialize();
+// Delay one command or run a command at a specified interval
+const submissionRequirement = setTimeout(() => {
+    initialize();
+}, 10);

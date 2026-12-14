@@ -17,12 +17,126 @@
 
     <main>
         <h1>CAT BREED QUIZ</h1>
+        <form class="quiz-form" id="catform">
+            <!-- Create and format a form with multiple field sets
+            Include the following input types: text, date/time, radio buttons, spinners, range sliders, and check boxes -->
+            <fieldset>
+                <legend>Question one: Open Door</legend>
+                <p>You are a housecat and you find out that the door is wide open. What is your next move?</p>
 
+                <input type="radio" id="bolt" name="opendoor" value="bolt">
+                <label for="bolt">Bolt it into the forest!</label><br>
 
+                <input type="radio" id="stay" name="opendoor" value="stay">
+                <label for="stay">Stay. Why would I ever want to leave?</label><br>
+
+                <input type="radio" id="friend" name="opendoor" value="friend">
+                <label for="friend">I leave and visit my friend cat whos nearby</label><br>
+
+                <input type="radio" id="hunt" name="opendoor" value="hunt">
+                <label for="hunt">I'll go hunt a mouse and bring it back for my human!</label><br>
+
+            </fieldset>
+            <fieldset>
+                <legend>Question two: Sleep schedule</legend>
+                <p> Cats sleep at and for various times. What time do you typically go to sleep and how long do you
+                    sleep for?</p>
+                <!-- Validate data with by having certain fields required -->
+                <label for="sleep-time">What time you sleep:</label>
+                <input type="time" id="sleep-time" name="sleep-time" required />
+                <br>
+                <label for="sleep-length">How long you sleep:</label>
+                <input type="number" id="sleep-length" min="0" max="20" value="8">
+            </fieldset>
+            <fieldset>
+                <legend>Question three: Favorite Food</legend>
+                <p>This question is two parts. First, your favorite food as a human which is open response. Next, what
+                    you would want to try first if you became a cat.</p>
+                <label for="favorite-food">Favorite food as a human:</label>
+                <!-- Include a datalist and use it for input -->
+                <input list="foods" type="text" id="favorite-food" name="favorite-food" minlength="3" maxlength="20"
+                    required>
+                <datalist id="foods">
+                    <option value="pizza">
+                    <option value="sushi">
+                    <option value="burgers">
+                    <option value="fruit">
+                    <option value="cantaloupes">
+                </datalist>
+                <br>
+                <!-- Create a selection list -->
+                <label for="hunt">First food as a cat:</label>
+                <select id="hunt" name="hunt">
+                    <option value="catnip">Catnip</option>
+                    <option value="wild mouse" selected>Wild mouse</option>
+                    <option value="cat food">Cat food</option>
+                    <option value="rabbit">Wild rabbit</option>
+                    <option value="bird">Wild bird</option>
+                    <option value="fridge">Whatevers in the fridge</option>
+                    <option value="fish">Raw fish</option>
+                </select>
+            </fieldset>
+            <fieldset>
+                <legend>Question four: human counterpart</legend>
+                <p>The things that you have done speak a lot of your personality. Select the things on here that you
+                    have done in real life.</p>
+
+                <input type="checkbox" id="treeclimbed" name="irl">
+                <label for="treeclimbed">Climbed a tree and sat on its branches in the past 10 years</label>
+                <br>
+                <input type="checkbox" id="waxed" name="irl">
+                <label for="treeclimbed">Gotten body hair waxed anywhere</label>
+                <br>
+                <input type="checkbox" id="tall" name="irl">
+                <label for="treeclimbed">man: I am over 6ft -- woman: I am over 5ft 8in.</label>
+                <br>
+                <input type="checkbox" id="social" name="irl">
+                <label for="social">I have done my friends hair for them</label>
+                <br>
+                <input type="checkbox" id="milkdrinker" name="irl">
+                <label for="milkdrinker">I have drinken milk by the glass in the past year</label>
+            </fieldset>
+            <fieldset>
+                <legend>Question five: open ended</legend>
+                <p>Write a short sentence about whats the first thing that you would do if you turned into a cat at this
+                    exact moment, right where you stand.</p>
+                <!-- Create and format a text area -->
+                <textarea id="transformed" name="transformed" rows="5" cols="40"
+                    placeholder="Enter your story here..."></textarea>
+            </fieldset>
+            <fieldset>
+                <legend>Personal Information</legend>
+                <!-- Include at least one input that is set for a mobile keyboard type (e.g. number, email, url, etc.) -->
+                <!-- Validate data with patterns and field lengths -->
+                <label for="email">Enter email to recieve results: (DONT ACTUALLY ITS NOT NECCESSARY)</label>
+                <input id="email" type="email" autocomplete="email" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" />
+            </fieldset>
+            <!-- Create a submit and cancel/reset button -->
+            <button type="reset">Reset</button>
+            <button type="submit">Submit</button>
+        </form>
+
+        <h2 id="quizresults"></h2>
     </main>
 
-    <div data-include="components/footer.html"></div>
+    <div data-include=" components/footer.html">
+    </div>
 
+
+    <script>
+        const form = document.getElementById('catform');
+        const results = document.getElementById('quizresults');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            // literally just spins a wheel for your cat breed because i dont want to make a complex algorithm using form results... I will change later
+            const catbreeds = ["Maine Coon", "American Shorthair", "Siamese", "Russian Blue"];
+            const randomBreed = catbreeds[Math.floor(Math.random() * catbreeds.length)];
+
+            results.textContent = "Your cat is... A " + randomBreed + "!";
+
+        });
+    </script>
 </body>
 
 </html>

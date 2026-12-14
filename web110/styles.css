@@ -40,7 +40,7 @@ input {
     min-width: 50px;
 }
 
-
+/* Use block elements */
 .goodimages {
     display: block;
     margin: 0 auto;
@@ -77,9 +77,12 @@ input {
     font-family: Georgia;
 }
 
+/* Format lists, background, and text */
+/*Create a floated layout */
 .top-ul li {
     float: left;
 }
+
 
 .image-explainer {
     display: flex;
@@ -97,6 +100,9 @@ input {
     text-decoration: none;
 }
 
+/* Use contextual/attribute selectors */
+/* Use pseudo classes/elements */
+/* Use pseudo classes for hypertext links */
 .top-ul li a:hover {
     background-color: #111;
 }

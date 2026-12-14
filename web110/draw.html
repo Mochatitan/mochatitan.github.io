@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
     <link rel="stylesheet" href="./styles.css">
     <link rel="stylesheet" href="./styles/draw.css">
     <script src="https://lint.page/kit/880bd5.js" crossorigin="anonymous"></script>
@@ -21,10 +22,16 @@
         <div id="saves-container">
             <h1>CANVAS SECTION</h1>
             <p><i>buttons nonfunctional - coming soon</i></p>
-            <button id="save">Save Drawing</button>
+            <!-- Send an alert using JavaScript -->
+            <button id="save" onclick="alert('im glad you want to save it, but just take a screenshot');">Save
+                Drawing</button>
             <button id="load">Load Drawing</button>
-            <p>Shout out to my favorite cat, MeiMei</p>
+            <p>Shout out to my favorite cat, Mei Mei</p>
             <img src="./images/meimei.png" id="meimei-image">
+            <!-- Create and call a JavaScript function that keeps track of the current day and time -->
+            <h2>Current date and time: </h2>
+            <h3 id="meimeidate">it didnt work</h3>
+            <h2 id="drawingtime">You have been drawing for: 0 Seconds</h2>
         </div>
         <div id="drawingboard-container">
             <div id="drawingboard-innercontainer">
