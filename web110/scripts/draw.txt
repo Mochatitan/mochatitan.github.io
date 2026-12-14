@@ -1,0 +1,52 @@
+const canvas = document.getElementById("drawing-canvas");
+const ctx = canvas.getContext("2d");
+
+
+let currentColor = "#000000";
+let currentTool = "brush";
+let brushSize = 5;
+
+let isDrawing = false;
+
+
+// This is a really stupid fix to an issue where the drawing dimensions are not being correct and paint just going anywhere, i found it on a reddit post from like 10 years ago its crazy
+function resizeCanvas() {
+    const oldCanvas = document.createElement("canvas");
+    oldCanvas.width = canvas.width;
+    oldCanvas.height = canvas.height;
+
+    oldCanvas.getContext("2d").drawImage(canvas, 0, 0);
+
+    const rect = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    if (oldCanvas.width > 0 && oldCanvas.height > 0) {
+        ctx.drawImage(oldCanvas, 0, 0, oldCanvas.width, oldCanvas.height, 0, 0, rect.width, rect.height);
+    }
+}
+resizeCanvas();
+
+
+canvas.addEventListener("pointerdown", function (event) {
+    isDrawing = true;
+
+    let canvasBounds = canvas.getBoundingClientRect();
+    let mouseX = event.clientX - canvasBounds.left;
+    let mouseY = event.clientY - canvasBounds.top;
+
+    switch (currentTool) {
+        case "brush":
+            draw(position.x, position.y, position.x, position.y);
+            break;
+        default:
+            alert("yo something broke the brushes are bugging out");
+    }
+
+});
+
+

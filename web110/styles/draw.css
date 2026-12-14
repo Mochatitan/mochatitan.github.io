@@ -1,13 +1,38 @@
 #drawingboard-container {
     width: 80%;
-    background-color: red;
+    background-color: rgb(51, 52, 70);
     padding: 2%;
 }
 
 #saves-container {
-    background-color: green;
+    background-color: rgb(221, 130, 55);
     width: 20%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
 }
+
+#save {
+    width: 80%;
+    height: 5%;
+}
+
+#load {
+    width: 80%;
+    height: 5%;
+}
+
+#meimei-image {
+    width: 90%;
+}
+
+/*        <div id="saves-container">
+            <button id="save">Save Drawing</button>
+            <button id="load">Load Drawing</button>
+        </div>
+        */
 
 #layout-container {
     background-color: blue;
@@ -25,22 +50,36 @@
 }
 
 #drawing-div {
-    background-color: blue;
+    background-color: rgb(235, 107, 60);
     height: 80%;
     width: 100%;
     display: flex;
     flex-direction: row;
 }
 
+
+
 #canvas-div {
-    background-color: violet;
+    background-color: rgb(240, 240, 240);
     width: 80%;
     height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
+#drawing-canvas {
+    width: 97%;
+    height: 95%;
+    background-color: rgb(240, 240, 240);
+
+    /* makes drawings not super fuzzy*/
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
 }
 
 #color-div {
-    background-color: aquamarine;
+    background-color: rgb(122, 75, 56);
     margin: 2%;
     height: 90%;
     width: 20%;
@@ -74,11 +113,42 @@
 }
 
 #brushes-div {
-    background-color: coral;
+    background-color: rgb(255, 127, 80);
     width: 100%;
     height: 20%;
+    display: flex;
+    gap: 2%;
+    align-items: center;
 }
 
+/*                <div id="brushes-div">
+                    <button class="tool" id="brush-tool">Brush</button>
+                    <button class="tool" id="erase-tool">Erase</button>
+                    <button class="tool" id="fill-tool">Fill</button>
+                    <button class="tool" id="undo-button">Undo</button>
+                    <button class="tool" id="redo-button">Redo</button>
+
+                    <label for="brush-size-tool">Brush Size</label>
+                    <input type="range" id="brush-size-tool" min="1" max="50" value="5">
+
+                </div>
+
+                */
+.tool {
+    padding: 3%;
+    height: 80%;
+}
+
+#brush-tool {
+    margin-left: 5%;
+}
+
+#brush-size-tool {
+    margin-left: 3%;
+    margin-bottom: 5%;
+    width: 30%;
+    height: 20%;
+}
 
 /* 
                 <div id="canvas-div"></div>

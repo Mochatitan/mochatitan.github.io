@@ -5,6 +5,7 @@
     <link rel="stylesheet" href="./styles.css">
     <link rel="stylesheet" href="./styles/draw.css">
     <script src="https://lint.page/kit/880bd5.js" crossorigin="anonymous"></script>
+    <script type="module" src="/scripts/draw.js" defer></script>
     <title>How2DrawCats</title>
     <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png">
@@ -18,37 +19,69 @@
 
     <div id="layout-container">
         <div id="saves-container">
-
+            <h1>CANVAS SECTION</h1>
+            <button id="save">Save Drawing</button>
+            <button id="load">Load Drawing</button>
+            <p>Shout out to my favorite cat, MeiMei</p>
+            <img src="./images/meimei.png" id="meimei-image">
         </div>
         <div id="drawingboard-container">
             <div id="drawingboard-innercontainer">
                 <div id="drawing-div">
-                    <div id="canvas-div"></div>
+                    <div id="canvas-div">
+                        <canvas id="drawing-canvas"></canvas>
+                    </div>
                     <div id="color-div">
                         <h3>COLOR</h3>
                         <div id="colors-div">
-                            <div class="color-option"></div>
-                            <div class="color-option"></div>
-                            <div class="color-option"></div>
-                            <div class="color-option"></div>
-                            <div class="color-option"></div>
-                            <div class="color-option"></div>
-                            <div class="color-option"></div>
-                            <div class="color-option"></div>
-                            <div class="color-option"></div>
-                            <div class="color-option"></div>
-                            <div class="color-option"></div>
-                            <div class="color-option"></div>
-                            <div class="color-option"></div>
-                            <div class="color-option"></div>
-                            <div class="color-option"></div>
-                            <div class="color-option"></div>
+                            <button class="color-option" data-color="#000000"
+                                style="background-color: #000000"></button>
+                            <button class="color-option" data-color="#ffffff"
+                                style="background-color: #ffffff"></button>
+                            <button class="color-option" data-color="#fc1e1e"
+                                style="background-color: #fc1e1e"></button>
+                            <button class="color-option" data-color="#5a5a5a"
+                                style="background-color: #5a5a5a"></button>
+                            <button class="color-option" data-color="#bdbdbd"
+                                style="background-color: #bdbdbd"></button>
+                            <button class="color-option" data-color="#64002f"
+                                style="background-color: #64002f"></button>
+                            <button class="color-option" data-color="#0f4115"
+                                style="background-color: #0f4115"></button>
+                            <button class="color-option" data-color="#13afd6"
+                                style="background-color: #13afd6"></button>
+                            <button class="color-option" data-color="#dd8818"
+                                style="background-color: #dd8818"></button>
+                            <button class="color-option" data-color="#1cce1c"
+                                style="background-color: #1cce1c"></button>
+                            <button class="color-option" data-color="#080bc9"
+                                style="background-color: #080bc9"></button>
+                            <button class="color-option" data-color="#503613"
+                                style="background-color: #503613"></button>
+                            <button class="color-option" data-color="#a311cf"
+                                style="background-color: #a311cf"></button>
+                            <button class="color-option" data-color="#ebdc0c"
+                                style="background-color: #ebdc0c"></button>
+                            <button class="color-option" data-color="#7c6011"
+                                style="background-color: #7c6011"></button>
+                            <button class="color-option" data-color="#dd95d7"
+                                style="background-color: #dd95d7"></button>
 
                         </div>
                     </div>
                 </div>
 
-                <div id="brushes-div"></div>
+                <div id="brushes-div">
+                    <button class="tool" id="brush-tool">Brush</button>
+                    <button class="tool" id="erase-tool">Erase</button>
+                    <button class="tool" id="fill-tool">Fill</button>
+                    <button class="tool" id="undo-button">Undo</button>
+                    <button class="tool" id="redo-button">Redo</button>
+
+                    <label for="brush-size-tool">Brush Size</label>
+                    <input type="range" id="brush-size-tool" min="1" max="10" value="2">
+
+                </div>
             </div>
         </div>
 
